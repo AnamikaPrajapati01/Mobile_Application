@@ -1,50 +1,91 @@
-# Welcome to your Expo app 👋
+# Expense Tracker — Mobile App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A simple, offline-first expense tracker built with React Native and Expo. Log in, land on a card-based dashboard, and add or view your expenses — all stored locally on the device.
 
-## Get started
+## Features
 
-1. Install dependencies
+- 🔐 **Login screen** — Simple email/password sign-in UI to enter the app
+- 📊 **Dashboard** — Card-based menu for Add Expense, View Expenses, Total Balance, Categories, Monthly Report, Settings, and Logout
+- ➕ **Add expenses** — Log an amount and description via a popup form
+- 💰 **Running total** — Automatically calculates total spending from saved expenses
+- 💾 **Local persistence** — Expenses are saved on-device with AsyncStorage (no backend/server required)
+- 📱 **Cross-platform** — Runs on iOS, Android, and web via Expo
 
-   ```bash
-   npm install
-   ```
+## Tech Stack
 
-2. Start the app
+- [Expo](https://expo.dev) (SDK 54)
+- [Expo Router](https://docs.expo.dev/router/introduction/) — file-based navigation
+- React Native 0.81 + React 19
+- `@react-native-async-storage/async-storage` — local data persistence
+- React Navigation (bottom tabs, stack, elements)
+- TypeScript config (project itself uses `.jsx` for app screens)
 
-   ```bash
-   npx expo start
-   ```
+## Project Structure
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+Mobile_Application_Expenses_tracker/
+├── app/
+│   ├── _layout.jsx        # Root navigation stack
+│   ├── login.jsx          # Login screen
+│   └── dashboard.jsx      # Main dashboard: add/view expenses, total balance
+├── components/            # Shared UI components (themed text/view, tabs, etc.)
+├── constants/              # Theme constants
+├── hooks/                  # Custom hooks (color scheme, theme color)
+├── assets/                 # Images, icons, splash screens
+├── app.json                # Expo app configuration
+└── package.json
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Getting Started
 
-## Learn more
+### Prerequisites
 
-To learn more about developing your project with Expo, look at the following resources:
+- Node.js (v18+ recommended)
+- npm
+- [Expo Go](https://expo.dev/go) app on your phone (for quick testing), or an Android/iOS simulator
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### Installation
 
-## Join the community
+```bash
+git clone https://github.com/AnamikaPrajapati01/Mobile_Application_Expenses_tracker.git
+cd Mobile_Application_Expenses_tracker
+npm install
+```
 
-Join our community of developers creating universal apps.
+### Run the app
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```bash
+npx expo start
+```
+
+This opens the Expo developer tools. From there you can:
+- Scan the QR code with the **Expo Go** app on your phone
+- Press `a` to open in an **Android emulator**
+- Press `i` to open in an **iOS simulator**
+- Press `w` to open in a **web browser**
+
+Other available scripts:
+
+```bash
+npm run android   # Run directly on Android
+npm run ios        # Run directly on iOS
+npm run web         # Run directly in browser
+npm run lint         # Lint the project
+```
+
+## How It Works
+
+1. **Login** (`app/login.jsx`) — A styled sign-in form that navigates to the dashboard on submit (no real authentication logic wired up yet).
+2. **Dashboard** (`app/dashboard.jsx`) — On load, existing expenses are read from `AsyncStorage`. Tapping **Add Expense** opens a popup to enter an amount and description; saving appends it to the list and persists it back to `AsyncStorage`. **View Expenses** and **Total Balance** read from the same in-memory/stored list to display a summary.
+
+## Roadmap Ideas
+
+- Persist login state / add real authentication
+- Expense categories and filtering
+- Monthly reports and charts
+- Edit/delete individual expenses
+- Sync with a backend for multi-device support
+
+## License
+
+No license specified yet — add one (e.g. MIT) if you plan to share or open-source this project.
