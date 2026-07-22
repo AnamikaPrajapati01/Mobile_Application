@@ -86,6 +86,3 @@ npm run lint         # Lint the project
 - Edit/delete individual expenses
 - Sync with a backend for multi-device support
 
-## License
-
-No license specified yet — add one (e.g. MIT) if you plan to share or open-source this project.
