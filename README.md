@@ -85,4 +85,5 @@ npm run lint         # Lint the project
 - Monthly reports and charts
 - Edit/delete individual expenses
 - Sync with a backend for multi-device support
+<img width="535" height="937" alt="expenses tracker" src="https://github.com/user-attachments/assets/9148a2c0-dc67-4450-a3ce-4d2a92bdcd34" />
 
